@@ -1,0 +1,14 @@
+import telebot
+import os
+
+TOKEN = os.getenv("TOKEN")
+bot = telebot.TeleBot(TOKEN)
+
+CHANNEL_ID = "@orliefess"  # ganti nanti
+
+@bot.message_handler(func=lambda message: True)
+def handle_message(message):
+    if message.text.startswith("#fies"):
+        bot.send_message(CHANNEL_ID, message.text)
+
+bot.polling()
